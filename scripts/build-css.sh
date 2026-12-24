@@ -37,6 +37,8 @@ ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 OUTPUT="${ROOT_DIR}/assets/tailwind-${TAILWIND_VERSION}.css"
 WORK="${SCRIPT_DIR}/.build"
 
+node "${SCRIPT_DIR}/ds-check.mjs"
+
 cleanup() { rm -rf "${WORK}"; }
 trap cleanup EXIT
 

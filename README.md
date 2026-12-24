@@ -45,7 +45,11 @@ Every page's `<title>`, `og:title` and `twitter:title` read `<page description> 
 
 The visual reference is down.blue: centered wordmark with an ink block, language and theme buttons at the top right, ink-headed panels, and the same footer. The `.db-*` rules in `assets/site-v2.css` come from down.blue; the `.nx-*` rules are specific to this site. notx.blue uses the blue ink; each app row uses that app's own ink.
 
-`scripts/ds/` holds a snapshot of the design system. Fonts load from `https://static.joseli.to`.
+`scripts/ds/` holds a snapshot of the design system. `npm run ds:check`
+verifies it against `scripts/ds-manifest.json` before CSS builds and Netlify
+deploys. To refresh the copies, run the update command in the manifest from
+a checkout of esquilos, then `npm run build:css`: the check covers the
+sources, not the compiled CSS in `assets/`. Fonts load from `https://static.joseli.to`.
 
 ```sh
 npm run build:css
@@ -64,6 +68,7 @@ The build command prunes the working directory down to the published files. `pru
 dir=$(mktemp -d)
 git archive HEAD | tar -x -C "$dir"
 cd "$dir"
+node scripts/ds-check.mjs
 node scripts/render.mjs --check
 grep -v '^  command' netlify.toml > ../netlify.toml.tmp
 node scripts/prune.mjs --force

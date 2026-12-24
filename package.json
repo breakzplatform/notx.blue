@@ -7,6 +7,7 @@
     "test": "node --test",
     "build:html": "node scripts/render.mjs",
     "build:css": "bash scripts/build-css.sh",
+    "ds:check": "node scripts/ds-check.mjs",
     "check:links": "node scripts/check-links.mjs"
   },
   "engines": {

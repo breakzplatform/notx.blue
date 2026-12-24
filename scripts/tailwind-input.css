@@ -1,9 +1,9 @@
 /* Tailwind v4 entry point for notx.blue. Compiled by scripts/build-css.sh into
    assets/tailwind-<version>.css.
 
-   scripts/ds/ is a verbatim copy of the joseli.to design system (skill
-   `joseli-to-ds`, esquilos 9eea5dc): never edit it here, replace the
-   directory. The order is the DS readme's "notx.blue com Tailwind v4" recipe,
+   scripts/ds/ holds verbatim copies of the joseli.to design system. See
+   scripts/ds-manifest.json for file hashes and the update command.
+   The order is the DS readme's "notx.blue com Tailwind v4" recipe,
    the same as sumidos.notx.blue: no preflight, because tokens/base.css is
    already the reset; base.css in the base layer and neo.css (.cast, .press) in
    components, so any utility in the markup wins over them; then the family

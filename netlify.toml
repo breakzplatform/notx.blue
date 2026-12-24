@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = "node scripts/render.mjs --check && node scripts/prune.mjs"
+  command = "node scripts/ds-check.mjs && node scripts/render.mjs --check && node scripts/prune.mjs"
 
 [build.environment]
   NODE_VERSION = "24"
